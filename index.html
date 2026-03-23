@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BolsaSim - Simulador Day Trade</title>
+    <meta name="description" content="Simulador de bolsa de valores com empresas simuladas em tempo real para prática de day trade.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-left">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="6" fill="url(#logo-grad)"/>
+                    <path d="M7 18L11 12L15 15L21 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="21" cy="8" r="2" fill="white"/>
+                    <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#00d4aa"/><stop offset="1" stop-color="#0090ff"/></linearGradient></defs>
+                </svg>
+                <span>BolsaSim</span>
+            </div>
+            <div class="market-status">
+                <span class="status-dot"></span>
+                <span>Mercado Aberto</span>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="header-stat">
+                <span class="stat-label">IBOV SIM</span>
+                <span class="stat-value" id="ibov-value">127.450</span>
+                <span class="stat-change positive" id="ibov-change">+1.23%</span>
+            </div>
+            <div class="header-stat">
+                <span class="stat-label">VOLUME</span>
+                <span class="stat-value" id="market-volume">R$ 2.4B</span>
+            </div>
+            <div class="header-stat">
+                <span class="stat-label">CLOCK</span>
+                <span class="stat-value" id="market-clock">00:00:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="wallet-info">
+                <div class="wallet-balance">
+                    <span class="wallet-label">Saldo Disponível</span>
+                    <span class="wallet-value" id="wallet-balance">R$ 100.000,00</span>
+                </div>
+                <div class="wallet-pnl">
+                    <span class="wallet-label">Lucro/Prejuízo</span>
+                    <span class="wallet-value" id="wallet-pnl">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main id="app-layout">
+        <!-- Left Sidebar - Stock List -->
+        <aside id="stock-list-panel" class="panel">
+            <div class="panel-header">
+                <h2>Ativos</h2>
+                <input type="text" id="stock-search" placeholder="Buscar ativo..." class="search-input">
+            </div>
+            <div class="stock-list" id="stock-list">
+                <!-- Stocks will be injected by JS -->
+            </div>
+        </aside>
+
+        <!-- Center - Chart & Trading -->
+        <section id="center-panel">
+            <!-- Chart Area -->
+            <div class="panel chart-panel" id="chart-panel">
+                <div class="chart-header">
+                    <div class="chart-stock-info">
+                        <h2 id="chart-stock-name">BRTECH4</h2>
+                        <span class="chart-stock-price" id="chart-stock-price">R$ 45,72</span>
+                        <span class="chart-stock-change positive" id="chart-stock-change">+2.34%</span>
+                    </div>
+                    <div class="chart-controls">
+                        <div class="chart-timeframes">
+                            <button class="tf-btn active" data-tf="5">5s</button>
+                            <button class="tf-btn" data-tf="15">15s</button>
+                            <button class="tf-btn" data-tf="30">30s</button>
+                            <button class="tf-btn" data-tf="60">1m</button>
+                        </div>
+                        <div class="chart-indicators">
+                            <button class="indicator-btn active" data-ind="ma">MA</button>
+                            <button class="indicator-btn" data-ind="vol">VOL</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="candlestick-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Trading Panel -->
+            <div class="panel trading-panel" id="trading-panel">
+                <div class="trading-tabs">
+                    <button class="trade-tab active" data-type="buy">Comprar</button>
+                    <button class="trade-tab" data-type="sell">Vender</button>
+                </div>
+                <div class="trading-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantidade</label>
+                            <div class="input-group">
+                                <button class="qty-btn" id="qty-minus">−</button>
+                                <input type="number" id="trade-qty" value="100" min="1" step="100">
+                                <button class="qty-btn" id="qty-plus">+</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Preço Unitário</label>
+                            <input type="text" id="trade-price" readonly class="price-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Total Estimado</label>
+                            <input type="text" id="trade-total" readonly class="total-input">
+                        </div>
+                        <button class="trade-execute-btn buy" id="execute-trade-btn">
+                            <span>COMPRAR</span>
+                            <span class="btn-stock" id="btn-stock-name">BRTECH4</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar - Positions & History -->
+        <aside id="right-panel">
+            <!-- Open Positions -->
+            <div class="panel positions-panel">
+                <div class="panel-header">
+                    <h2>Posições Abertas</h2>
+                    <span class="position-count" id="position-count">0</span>
+                </div>
+                <div class="positions-list" id="positions-list">
+                    <div class="empty-state">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            <path d="M9 10h.01M15 10h.01M9.5 15.5a3.5 3.5 0 015 0"/>
+                        </svg>
+                        <p>Nenhuma posição aberta</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trade History -->
+            <div class="panel history-panel">
+                <div class="panel-header">
+                    <h2>Histórico</h2>
+                    <button class="clear-btn" id="clear-history">Limpar</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="empty-state">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <p>Nenhuma operação realizada</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

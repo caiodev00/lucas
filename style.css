@@ -1,0 +1,921 @@
+/* ========================================
+   BolsaSim - Day Trade Simulator
+   Premium Dark Mode Stylesheet
+   ======================================== */
+
+/* --- CSS Reset & Variables --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Background Colors */
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111627;
+    --bg-panel: #151a2e;
+    --bg-panel-hover: #1c2240;
+    --bg-input: #0d1220;
+    --bg-header: rgba(15, 19, 35, 0.92);
+
+    /* Accent Colors */
+    --green: #00d4aa;
+    --green-dim: #00d4aa33;
+    --green-glow: #00d4aa55;
+    --red: #ff4757;
+    --red-dim: #ff475733;
+    --red-glow: #ff475755;
+    --blue: #0090ff;
+    --blue-dim: #0090ff33;
+    --yellow: #ffb74d;
+    --purple: #a78bfa;
+
+    /* Text Colors */
+    --text-primary: #e8ecf4;
+    --text-secondary: #8892a8;
+    --text-tertiary: #555e73;
+
+    /* Border */
+    --border: #1e2540;
+    --border-hover: #2a3358;
+
+    /* Misc */
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.35);
+    --glass: rgba(21, 26, 46, 0.75);
+    --transition: 0.2s ease;
+
+    /* Font */
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+#main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 20px;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #00d4aa, #0090ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.market-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 500;
+    padding: 4px 10px;
+    background: var(--green-dim);
+    border-radius: 20px;
+    border: 1px solid var(--green-dim);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--green-glow); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 5px transparent; }
+}
+
+.header-center {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.stat-change {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.stat-change.positive, .positive {
+    color: var(--green);
+    background: var(--green-dim);
+}
+
+.stat-change.negative, .negative {
+    color: var(--red);
+    background: var(--red-dim);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wallet-info {
+    display: flex;
+    gap: 24px;
+}
+
+.wallet-balance, .wallet-pnl {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.wallet-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.wallet-value {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   MAIN LAYOUT
+   ======================================== */
+#app-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr 280px;
+    height: calc(100vh - 56px);
+    gap: 1px;
+    background: var(--border);
+}
+
+/* --- Panel Base --- */
+.panel {
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+}
+
+/* ========================================
+   LEFT SIDEBAR - STOCK LIST
+   ======================================== */
+#stock-list-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px;
+    margin-top: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 12px;
+    outline: none;
+    transition: border-color var(--transition);
+}
+
+.search-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-dim);
+}
+
+.search-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.stock-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+.stock-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background var(--transition);
+    border-left: 3px solid transparent;
+    gap: 10px;
+}
+
+.stock-item:hover {
+    background: var(--bg-panel-hover);
+}
+
+.stock-item.active {
+    background: var(--bg-panel);
+    border-left-color: var(--blue);
+}
+
+.stock-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stock-ticker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stock-name {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+}
+
+.stock-price {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    transition: color 0.3s;
+}
+
+.stock-change {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-align: right;
+    min-width: 62px;
+    text-align: center;
+}
+
+/* Price flash animation */
+@keyframes flash-green {
+    0% { background: var(--green-dim); }
+    100% { background: transparent; }
+}
+@keyframes flash-red {
+    0% { background: var(--red-dim); }
+    100% { background: transparent; }
+}
+
+.stock-item.flash-up {
+    animation: flash-green 0.5s ease;
+}
+.stock-item.flash-down {
+    animation: flash-red 0.5s ease;
+}
+
+/* Sparkline */
+.stock-sparkline {
+    width: 50px;
+    height: 24px;
+}
+
+/* ========================================
+   CENTER PANEL
+   ======================================== */
+#center-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Chart Panel --- */
+.chart-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.chart-stock-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.chart-stock-info h2 {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.chart-stock-price {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chart-stock-change {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-timeframes, .chart-indicators {
+    display: flex;
+    gap: 2px;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    border: 1px solid var(--border);
+}
+
+.tf-btn, .indicator-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all var(--transition);
+}
+
+.tf-btn:hover, .indicator-btn:hover {
+    color: var(--text-primary);
+}
+
+.tf-btn.active, .indicator-btn.active {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 144, 255, 0.3);
+}
+
+.chart-container {
+    flex: 1;
+    padding: 0;
+    position: relative;
+    min-height: 0;
+}
+
+#candlestick-chart {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* --- Trading Panel --- */
+.trading-panel {
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+}
+
+.trading-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+}
+
+.trade-tab {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    font-family: var(--font);
+}
+
+.trade-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background var(--transition);
+}
+
+.trade-tab.active[data-type="buy"] {
+    color: var(--green);
+}
+.trade-tab.active[data-type="buy"]::after {
+    background: var(--green);
+}
+
+.trade-tab.active[data-type="sell"] {
+    color: var(--red);
+}
+.trade-tab.active[data-type="sell"]::after {
+    background: var(--red);
+}
+
+.trading-form {
+    padding: 14px 20px;
+}
+
+.form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.input-group input {
+    flex: 1;
+    text-align: center;
+    padding: 9px 4px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    width: 60px;
+    -moz-appearance: textfield;
+}
+
+.input-group input::-webkit-outer-spin-button,
+.input-group input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+.qty-btn {
+    padding: 9px 12px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: var(--font);
+}
+
+.qty-btn:hover {
+    background: var(--bg-panel-hover);
+    color: var(--text-primary);
+}
+
+.price-input, .total-input {
+    padding: 9px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+}
+
+.trade-execute-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 28px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all var(--transition);
+    font-weight: 800;
+    font-size: 14px;
+    min-width: 140px;
+    letter-spacing: 0.5px;
+}
+
+.trade-execute-btn span:last-child {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.trade-execute-btn.buy {
+    background: linear-gradient(135deg, #00d4aa, #00b894);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--green-glow);
+}
+
+.trade-execute-btn.buy:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--green-glow);
+}
+
+.trade-execute-btn.sell {
+    background: linear-gradient(135deg, #ff4757, #ff6b81);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--red-glow);
+}
+
+.trade-execute-btn.sell:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--red-glow);
+}
+
+.trade-execute-btn:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   RIGHT SIDEBAR
+   ======================================== */
+#right-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.positions-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.position-count {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--blue);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.positions-list, .history-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+/* Position Item */
+.position-item {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.position-item:hover {
+    background: var(--bg-panel-hover);
+}
+
+.position-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.position-ticker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.position-pnl {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.position-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.position-detail-label {
+    color: var(--text-tertiary);
+}
+
+.position-close-btn {
+    margin-top: 6px;
+    width: 100%;
+    padding: 5px;
+    background: var(--red-dim);
+    border: 1px solid var(--red-dim);
+    border-radius: 4px;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all var(--transition);
+    opacity: 0;
+    transition: opacity var(--transition), background var(--transition);
+}
+
+.position-item:hover .position-close-btn {
+    opacity: 1;
+}
+
+.position-close-btn:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* History Item */
+.history-item {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.history-type {
+    font-weight: 700;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.history-type.buy {
+    color: var(--green);
+    background: var(--green-dim);
+}
+
+.history-type.sell {
+    color: var(--red);
+    background: var(--red-dim);
+}
+
+.history-time {
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.history-detail {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+.clear-btn {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all var(--transition);
+}
+
+.clear-btn:hover {
+    color: var(--red);
+    border-color: var(--red-dim);
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    color: var(--text-tertiary);
+    gap: 10px;
+}
+
+.empty-state p {
+    font-size: 12px;
+}
+
+/* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+}
+
+.toast {
+    padding: 12px 20px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toast-in 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 280px;
+}
+
+.toast.success {
+    border-left: 3px solid var(--green);
+    color: var(--green);
+}
+
+.toast.error {
+    border-left: 3px solid var(--red);
+    color: var(--red);
+}
+
+.toast.info {
+    border-left: 3px solid var(--blue);
+    color: var(--blue);
+}
+
+@keyframes toast-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* ========================================
+   RESPONSIVE (minor adjustments)
+   ======================================== */
+@media (max-width: 1200px) {
+    #app-layout {
+        grid-template-columns: 220px 1fr 240px;
+    }
+}
+
+@media (max-width: 900px) {
+    #app-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+    #stock-list-panel, #right-panel {
+        max-height: 200px;
+    }
+    .header-center {
+        display: none;
+    }
+}
